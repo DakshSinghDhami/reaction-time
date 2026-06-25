@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Test your reflexes - Reaction Time Game" />
+  <title>Reaction Time · Reflex Test</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Landing Screen -->
+    <div id="landing" class="screen active">
+      <div class="landing-content">
+        <div class="logo-icon">⚡</div>
+        <h1>Reaction Time</h1>
+        <p class="subtitle">Test your reflexes. Beat your best.</p>
+        <div class="landing-stats">
+          <div class="stat-card">
+            <span class="stat-value" id="landing-best">—</span>
+            <span class="stat-label">Best (ms)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="landing-avg">—</span>
+            <span class="stat-label">Avg (ms)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="landing-games">0</span>
+            <span class="stat-label">Games</span>
+          </div>
+        </div>
+        <button id="start-btn" class="btn-primary">Start Test</button>
+        <p class="hint">Click when the screen turns <strong>green</strong></p>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game" class="screen">
+      <div class="game-status">
+        <div class="round-info">
+          <span class="round-label">Round</span>
+          <span id="round-num" class="round-num">1/10</span>
+        </div>
+        <div class="score-info">
+          <span class="score-label">Average</span>
+          <span id="current-avg" class="score-num">—</span>
+        </div>
+      </div>
+      <div id="reaction-zone" class="reaction-zone waiting">
+        <div id="reaction-text" class="reaction-text">Wait for green...</div>
+        <canvas id="feedback-canvas" width="400" height="300"></canvas>
+      </div>
+      <button id="back-btn" class="btn-back">← Back</button>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results" class="screen">
+      <div class="results-content">
+        <div class="trophy">🏆</div>
+        <h2>Results</h2>
+        <div class="result-stats">
+          <div class="result-row">
+            <span>Average</span>
+            <span id="result-avg" class="result-value">—</span>
+          </div>
+          <div class="result-row">
+            <span>Best</span>
+            <span id="result-best" class="result-value">—</span>
+          </div>
+          <div class="result-row">
+            <span>Worst</span>
+            <span id="result-worst" class="result-value">—</span>
+          </div>
+          <div class="result-row">
+            <span>Percentile</span>
+            <span id="result-percentile" class="result-value">—</span>
+          </div>
+        </div>
+        <div class="result-feedback" id="result-feedback">Great reflexes!</div>
+        <div class="result-buttons">
+          <button id="retry-btn" class="btn-primary">Try Again</button>
+          <button id="home-btn" class="btn-secondary">Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FPS Monitor -->
+    <div id="fps-monitor" class="fps-monitor">-- FPS</div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
